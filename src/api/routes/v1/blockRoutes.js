@@ -1,6 +1,10 @@
+import * as draft from '../../controllers/draftController.js';
+import { draftSaveLimiter } from '../../middleware/rateLimiter.js';
+import { requireFeature } from '../../middleware/subscription.js';
 // src/api/routes/v1/blockRoutes.js
 import express from 'express';
 import authenticate from '../../middleware/authenticate.js';
+import authorizeStoreOwner from '../../middleware/authorize.js';
 import validate from '../../middleware/validate.js';
 import * as blockController from '../../controllers/blockController.js';
 import {
@@ -11,8 +15,11 @@ import {
 
 const router = express.Router();
 
-// Every route here requires a valid access token
-router.use(authenticate);
+// Every route here requires a current store owner
+router.use(authenticate, authorizeStoreOwner, requireFeature('canUseWorkspace'));
+
+router.get('/draft', draft.get);
+router.put('/draft', draftSaveLimiter, draft.save);
 
 router.get('/', blockController.listBlocks);
 router.get('/:id', blockController.getBlock);

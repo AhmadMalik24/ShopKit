@@ -33,6 +33,7 @@ const RefreshToken = sequelize.define(
     timestamps: true,
     underscored: true,
     updatedAt: false,
+    indexes: [{ unique: true, fields: ['token_hash'], name: 'refresh_tokens_token_hash_unique' }],
   }
 );
 

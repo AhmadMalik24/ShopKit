@@ -15,6 +15,9 @@ const Order = sequelize.define(
       type: DataTypes.UUID,
       allowNull: false,
     },
+    checkout_expires_at: { type: DataTypes.DATE },
+    checkout_request_key: { type: DataTypes.STRING(100) },
+    checkout_fingerprint: { type: DataTypes.STRING(64) },
     order_number: {
       type: DataTypes.STRING(50),
       allowNull: false,
@@ -63,7 +66,7 @@ const Order = sequelize.define(
       defaultValue: 'cod',
     },
     payment_status: {
-      type: DataTypes.ENUM('pending', 'paid', 'failed'),
+      type: DataTypes.ENUM('pending', 'paid', 'failed', 'refunded', 'disputed'),
       defaultValue: 'pending',
     },
     notes: {
@@ -75,6 +78,8 @@ const Order = sequelize.define(
     tableName: 'orders',
     timestamps: true,
     underscored: true,
+    defaultScope: { attributes: { exclude: ['checkout_request_key', 'checkout_fingerprint'] } },
+    indexes: [{ unique: true, fields: ['tenant_id', 'checkout_request_key'], name: 'orders_checkout_request_key_unique' }],
   }
 );
 

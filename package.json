@@ -14,7 +14,19 @@
     "migrate": "sequelize-cli --config src/database/config.cjs --migrations-path src/database/migrations db:migrate",
     "migrate:undo": "sequelize-cli --config src/database/config.cjs --migrations-path src/database/migrations db:migrate:undo",
     "migrate:status": "sequelize-cli --config src/database/config.cjs --migrations-path src/database/migrations db:migrate:status",
-    "migrate:generate": "sequelize-cli --config src/database/config.cjs --migrations-path src/database/migrations migration:generate --name"
+    "migrate:generate": "sequelize-cli --config src/database/config.cjs --migrations-path src/database/migrations migration:generate --name",
+    "test:stripe": "node --test tests/stripe.test.js",
+    "test:authorization": "node --test tests/authorization.test.js",
+    "stripe:listen": "stripe listen --forward-to localhost:3000/api/v1/stripe/webhook --forward-connect-to localhost:3000/api/v1/stripe/webhook",
+    "test:refresh": "node --test tests/refresh-token.test.js",
+    "docs:generate": "node src/scripts/generateOpenApi.js",
+    "test:docs": "node --test tests/openapi.test.js",
+    "test:cors": "node --test tests/cors.test.js",
+    "test:checkout": "node --test tests/checkout.test.js",
+    "test:order-payments": "node --test tests/order-payments.test.js",
+    "test:billing": "node --test tests/billing.test.js",
+    "billing:setup": "node src/scripts/setupBilling.js",
+    "test:reliability": "node --test tests/reliability.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.2",
@@ -31,13 +43,15 @@
     "nodemon": "^3.1.14",
     "pg": "^8.11.3",
     "sequelize": "^6.37.8",
-    "stripe": "^22.6.2"
+    "stripe": "^22.6.2",
+    "swagger-ui-express": "^5.0.1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
     "sequelize-cli": "^6.6.5"
   }
 }

@@ -1,4 +1,6 @@
 // src/utils/cookies.js
+import { verifyToken } from './jwt.js';
+import { jwtConfig } from '../config/auth.js';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -9,11 +11,12 @@ const cookieOptions = {
   secure: isProduction,
   sameSite: 'strict',
   path: '/api/v1/auth',
-  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
 };
 
 export function setRefreshCookie(res, refreshToken) {
-  res.cookie(REFRESH_COOKIE_NAME, refreshToken, cookieOptions);
+  const claims = verifyToken(refreshToken, jwtConfig.refreshToken);
+  if (!Number.isFinite(claims.exp)) throw new Error('Refresh token expiration is required');
+  res.cookie(REFRESH_COOKIE_NAME, refreshToken, { ...cookieOptions, maxAge: Math.max(0, claims.exp * 1000 - Date.now()) });
 }
 
 export function clearRefreshCookie(res) {

@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import { randomUUID } from 'node:crypto';
 import { jwtConfig, expireIn } from '../config/auth.js';
 
 const generateAccessToken = (payload) => {
@@ -11,7 +12,7 @@ const generateAccessToken = (payload) => {
 
 const generateRefreshToken = (payload) => {
   return jwt.sign(
-    { ...payload, type: 'refresh' },
+    { ...payload, type: 'refresh', jti: randomUUID() },
     jwtConfig.refreshToken,
     { expiresIn: expireIn.refreshToken }
   );

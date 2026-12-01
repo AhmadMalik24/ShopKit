@@ -1,3 +1,4 @@
+import { subscriptionView } from '../../utils/subscriptionAccess.js';
 // src/api/services/tenantService.js
 import models from '../../database/models/index.js';
 
@@ -12,6 +13,9 @@ export async function getTenantById(tenantId) {
   });
   if (!tenant) throw new Error('Tenant not found');
 
+  const subscription = subscriptionView(tenant);
+  tenant.setDataValue('subscription_status', subscription.status);
+  tenant.setDataValue('subscription', subscription);
   return tenant;
 }
 
@@ -30,6 +34,9 @@ export async function getTenantWithOwner(tenantId) {
   });
   if (!tenant) throw new Error('Tenant not found');
 
+  const subscription = subscriptionView(tenant);
+  tenant.setDataValue('subscription_status', subscription.status);
+  tenant.setDataValue('subscription', subscription);
   return tenant;
 }
 

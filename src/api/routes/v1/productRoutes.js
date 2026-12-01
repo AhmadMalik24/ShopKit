@@ -1,6 +1,8 @@
+import { requireFeature } from '../../middleware/subscription.js';
 // src/api/routes/v1/productRoutes.js
 import express from 'express';
 import authenticate from '../../middleware/authenticate.js';
+import authorizeStoreOwner from '../../middleware/authorize.js';
 import validate from '../../middleware/validate.js';
 import * as productController from '../../controllers/productController.js';
 import {
@@ -11,7 +13,7 @@ import {
 
 const router = express.Router();
 
-router.use(authenticate);
+router.use(authenticate, authorizeStoreOwner, requireFeature('canManageProducts'));
 
 router.get('/', productController.listProducts);
 router.get('/:id', productController.getProduct);

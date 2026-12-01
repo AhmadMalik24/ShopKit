@@ -28,7 +28,7 @@ async function registerService({ name, email, password, store_name, whatsapp_num
   const tenant = await Tenant.create({
     name: store_name,
     slug,
-    subscription_status: 'trial',
+    subscription_status: 'trialing',
     subscription_plan: 'starter',
   });
 

@@ -27,6 +27,12 @@ const Product = sequelize.define(
             type: DataTypes.DECIMAL(10, 2),
             allowNull: false,
         },
+        stock: {
+            type: DataTypes.INTEGER,
+            allowNull: true,
+            defaultValue: null,
+            validate: { min: 0, max: 2147483647, isInt: true },
+        },
         image_urls: {
             type: DataTypes.JSONB,
             defaultValue: [],

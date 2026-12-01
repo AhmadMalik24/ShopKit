@@ -1,3 +1,4 @@
+import { pageOptions } from '../../utils/pagination.js';
 // src/api/services/publicService.js
 import models from '../../database/models/index.js';
 
@@ -39,9 +40,10 @@ export async function getPublicBlocks(tenantId) {
 /**
  * Return the tenant's available products, sorted by display_order
  */
-export async function getPublicProducts(tenantId) {
+export async function getPublicProducts(tenantId, page = null) {
   return await Product.findAll({
+        ...pageOptions(page),
     where: { tenant_id: tenantId, is_available: true },
-    order: [['display_order', 'ASC']],
+    order: [['display_order', 'ASC'], ['id', 'ASC']],
   });
 }

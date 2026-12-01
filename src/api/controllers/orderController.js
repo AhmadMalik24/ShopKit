@@ -1,21 +1,28 @@
+import { parsePagination, pageEnvelope } from '../../utils/pagination.js';
 // src/api/controllers/orderController.js
 import * as orderService from '../services/orderService.js';
 
 export async function createOrder(req, res) {
   try {
-    const result = await orderService.createOrder(req.tenant.id, req.body);
+    const result = await orderService.createOrder(req.tenant.id, req.body, req.checkoutKey);
     return res.status(201).json({ success: true, data: result, error: null });
   } catch (error) {
-    return res.status(400).json({ success: false, data: null, error: error.message });
+    const rejected = [400, 403, 409].includes(error.status);
+    if (!rejected) console.error('Public order creation failed', { type: error.name });
+    return res.status(rejected ? error.status : 500).json({
+      success: false, data: null, code: rejected ? error.code : 'order_creation_failed',
+      error: rejected ? error.message : 'Unable to create the order. Please try again later.',
+    });
   }
 }
 
 export async function listOrders(req, res) {
   try {
-    const orders = await orderService.listOrders(req.user.tenant_id);
-    return res.json({ success: true, data: orders, error: null });
+    const page = parsePagination(req.query);
+    const orders = await orderService.listOrders(req.user.tenant_id, page);
+    return res.json(pageEnvelope(orders, page));
   } catch (error) {
-    return res.status(500).json({ success: false, data: null, error: error.message });
+    return res.status(error.status || 500).json({ success: false, data: null, error: error.message, code: error.code });
   }
 }
 

@@ -103,3 +103,13 @@ export const publicOrderLimiter = rateLimit({
         });
     },
 });
+export const publicPaymentLimiter = rateLimit({ ...sharedOptions, windowMs: 15 * 60 * 1000, max: 20 });
+
+export const billingStatusLimiter = rateLimit({ ...sharedOptions, windowMs: 60000, max: 60,
+  keyGenerator: req => `billing-status:${req.user.tenant_id}`,
+  handler: (req, res) => res.status(429).json({ success: false, data: null, code: 'billing_status_rate_limited', error: 'Slow down billing status polling and observe Retry-After.' }),
+});
+export const draftSaveLimiter = rateLimit({ ...sharedOptions, windowMs: 60000, max: 30,
+  keyGenerator: req => `draft-save:${req.user.tenant_id}`,
+  handler: (req, res) => res.status(429).json({ success: false, data: null, code: 'draft_save_rate_limited', error: 'Too many draft saves. Observe Retry-After.' }),
+});

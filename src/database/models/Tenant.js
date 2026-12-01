@@ -2,6 +2,7 @@
 import pkg from 'sequelize';
 const { DataTypes } = pkg;
 import sequelize from '../connection/index.js';
+import { localTrialEnd } from '../../config/billing.js';
 
 const Tenant = sequelize.define(
     'Tenant',
@@ -57,9 +58,22 @@ const Tenant = sequelize.define(
             type: DataTypes.TEXT,
             allowNull: true,
         },
+        stripe_customer_id: { type: DataTypes.STRING, unique: true },
+        stripe_subscription_id: { type: DataTypes.STRING, unique: true },
+        stripe_price_id: DataTypes.STRING,
+        current_period_end: DataTypes.DATE,
+        trial_ends_at: { type: DataTypes.DATE, defaultValue: localTrialEnd },
+        cancel_at_period_end: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+        billing_reconcile_after: DataTypes.DATE,
+        billing_verified_at: DataTypes.DATE,
+        billing_paid_through: DataTypes.DATE,
+        billing_invoice_id: DataTypes.STRING,
+        billing_payment_failed_at: DataTypes.DATE,
+        billing_customer_started_at: DataTypes.DATE,
+        billing_paused: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
         subscription_status: {
-            type: DataTypes.ENUM('trial', 'active', 'past_due', 'suspended', 'cancelled'),
-            defaultValue: 'trial',
+            type: DataTypes.STRING,
+            defaultValue: 'trialing',
         },
         subscription_plan: {
             type: DataTypes.ENUM('starter', 'growth', 'pro'),

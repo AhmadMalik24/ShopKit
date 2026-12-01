@@ -1,0 +1,1635 @@
+{
+  "summary": {
+    "date": "2026-11-16",
+    "registeredRoutes": 48,
+    "exercisedRoutes": 48,
+    "checks": 124,
+    "passedChecks": 101,
+    "checksNotMeetingInitialExpectation": 23
+  },
+  "coverage": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/stripe/webhook",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "checks": 4,
+      "passed": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh-token",
+      "checks": 6,
+      "passed": 4
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "checks": 3,
+      "passed": 3
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/google",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/google/callback",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/templates",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/templates/:slug",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/me",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tenants/me",
+      "checks": 3,
+      "passed": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/me/apply-template",
+      "checks": 3,
+      "passed": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/me/domain",
+      "checks": 3,
+      "passed": 3
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tenants/me/domain",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/blocks",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/blocks/:id",
+      "checks": 3,
+      "passed": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/blocks",
+      "checks": 3,
+      "passed": 2
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/blocks/reorder",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/blocks/:id",
+      "checks": 4,
+      "passed": 4
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/blocks/:id",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/:id",
+      "checks": 3,
+      "passed": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/products",
+      "checks": 4,
+      "passed": 2
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/products/reorder",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/products/:id",
+      "checks": 7,
+      "passed": 6
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/products/:id",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "checks": 2,
+      "passed": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/:id",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/orders/:id/status",
+      "checks": 8,
+      "passed": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/tenant",
+      "checks": 4,
+      "passed": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/blocks",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/products",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/uploads/presign",
+      "checks": 3,
+      "passed": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/uploads/delete",
+      "checks": 3,
+      "passed": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/stripe/wallet",
+      "checks": 6,
+      "passed": 6
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/stripe/payments",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/stripe/wallet/recharge",
+      "checks": 4,
+      "passed": 4
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/stripe/onboarding",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/stripe/onboarding",
+      "checks": 2,
+      "passed": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/stripe/onboarding/persons",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/stripe/bank-accounts",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/stripe/bank-accounts",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/stripe/bank-accounts/:id",
+      "checks": 3,
+      "passed": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/stripe/withdrawals",
+      "checks": 5,
+      "passed": 5
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/stripe/withdrawals",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/stripe/withdrawals/:id/retry",
+      "checks": 2,
+      "passed": 2
+    }
+  ],
+  "results": [
+    {
+      "name": "Health",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Unknown path is JSON 404",
+      "method": "GET",
+      "path": "/api/v1/unknown-audit-route",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/v1/unknown-audit-route</pre>\n</body>\n</h"
+    },
+    {
+      "name": "Register owner A",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 201,
+      "expected": [
+        201
+      ],
+      "pass": true
+    },
+    {
+      "name": "Register owner B",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "status": 201,
+      "expected": [
+        201
+      ],
+      "pass": true
+    },
+    {
+      "name": "Authenticated profile",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Missing access token rejected",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "pass": true
+    },
+    {
+      "name": "Invalid bearer token rejected",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "pass": true
+    },
+    {
+      "name": "Owner login",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Wrong password rejected",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "pass": true
+    },
+    {
+      "name": "Refresh cookie rotates access token",
+      "method": "POST",
+      "path": "/api/v1/auth/refresh-token",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Second refresh succeeds",
+      "method": "POST",
+      "path": "/api/v1/auth/refresh-token",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Refresh rotation produces distinct token",
+      "method": "POST",
+      "path": "/api/v1/auth/refresh-token",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": false,
+      "detail": {
+        "sameToken": true
+      },
+      "error": "Response met HTTP expectation but failed token rotation uniqueness check"
+    },
+    {
+      "name": "List templates",
+      "method": "GET",
+      "path": "/api/v1/templates",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Read template",
+      "method": "GET",
+      "path": "/api/v1/templates/modern-cafe",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Apply template",
+      "method": "POST",
+      "path": "/api/v1/tenants/me/apply-template",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Create block",
+      "method": "POST",
+      "path": "/api/v1/blocks",
+      "status": 201,
+      "expected": [
+        201
+      ],
+      "pass": true
+    },
+    {
+      "name": "List blocks",
+      "method": "GET",
+      "path": "/api/v1/blocks",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Read owned block",
+      "method": "GET",
+      "path": "/api/v1/blocks/1f562497-79eb-4d38-8160-2f422667b58b",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Update owned block",
+      "method": "PUT",
+      "path": "/api/v1/blocks/1f562497-79eb-4d38-8160-2f422667b58b",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Reorder blocks",
+      "method": "PUT",
+      "path": "/api/v1/blocks/reorder",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Block cross-tenant read denied",
+      "method": "GET",
+      "path": "/api/v1/blocks/1f562497-79eb-4d38-8160-2f422667b58b",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": true
+    },
+    {
+      "name": "Block cross-tenant edit denied",
+      "method": "PUT",
+      "path": "/api/v1/blocks/1f562497-79eb-4d38-8160-2f422667b58b",
+      "status": 400,
+      "expected": [
+        400,
+        404
+      ],
+      "pass": true
+    },
+    {
+      "name": "Block cross-tenant reorder denied",
+      "method": "PUT",
+      "path": "/api/v1/blocks/reorder",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Invalid block type rejected",
+      "method": "POST",
+      "path": "/api/v1/blocks",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Invalid block UUID gives safe validation error",
+      "method": "GET",
+      "path": "/api/v1/blocks/not-a-uuid",
+      "status": 404,
+      "expected": [
+        400
+      ],
+      "pass": false,
+      "error": "invalid input syntax for type uuid: \"not-a-uuid\""
+    },
+    {
+      "name": "Customer cannot create store blocks",
+      "method": "POST",
+      "path": "/api/v1/blocks",
+      "status": 201,
+      "expected": [
+        403
+      ],
+      "pass": false,
+      "error": "{\"success\":true,\"data\":{\"id\":\"e24f0c86-672e-431c-9022-efd5541d861c\",\"tenant_id\":\"25a72aa2-455d-4080-9046-d640a29c3f2f\",\"type\":\"about\",\"position\":6,\"config\":{\"ti"
+    },
+    {
+      "name": "Create product",
+      "method": "POST",
+      "path": "/api/v1/products",
+      "status": 201,
+      "expected": [
+        201
+      ],
+      "pass": true
+    },
+    {
+      "name": "List owned products",
+      "method": "GET",
+      "path": "/api/v1/products",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Get owned product",
+      "method": "GET",
+      "path": "/api/v1/products/d801ce6e-f57f-4d48-876d-a274149bc4a5",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Update product",
+      "method": "PUT",
+      "path": "/api/v1/products/d801ce6e-f57f-4d48-876d-a274149bc4a5",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Reorder products",
+      "method": "PUT",
+      "path": "/api/v1/products/reorder",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Product cross-tenant read denied",
+      "method": "GET",
+      "path": "/api/v1/products/d801ce6e-f57f-4d48-876d-a274149bc4a5",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": true
+    },
+    {
+      "name": "Product cross-tenant update denied",
+      "method": "PUT",
+      "path": "/api/v1/products/d801ce6e-f57f-4d48-876d-a274149bc4a5",
+      "status": 400,
+      "expected": [
+        400,
+        404
+      ],
+      "pass": true
+    },
+    {
+      "name": "Product cross-tenant reorder denied",
+      "method": "PUT",
+      "path": "/api/v1/products/reorder",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Product negative price rejected",
+      "method": "POST",
+      "path": "/api/v1/products",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Product excessive precision rejected",
+      "method": "POST",
+      "path": "/api/v1/products",
+      "status": 201,
+      "expected": [
+        400
+      ],
+      "pass": false,
+      "error": "{\"success\":true,\"data\":{\"id\":\"eb7ed9ab-7e33-4087-bda4-cc95b9c060f8\",\"tenant_id\":\"25a72aa2-455d-4080-9046-d640a29c3f2f\",\"name\":\"Audit precision\",\"description\":nu"
+    },
+    {
+      "name": "Product invalid UUID gives safe error",
+      "method": "GET",
+      "path": "/api/v1/products/not-a-uuid",
+      "status": 404,
+      "expected": [
+        400
+      ],
+      "pass": false,
+      "error": "invalid input syntax for type uuid: \"not-a-uuid\""
+    },
+    {
+      "name": "Customer cannot edit store products",
+      "method": "PUT",
+      "path": "/api/v1/products/d801ce6e-f57f-4d48-876d-a274149bc4a5",
+      "status": 200,
+      "expected": [
+        403
+      ],
+      "pass": false,
+      "error": "{\"success\":true,\"data\":{\"id\":\"d801ce6e-f57f-4d48-876d-a274149bc4a5\",\"tenant_id\":\"25a72aa2-455d-4080-9046-d640a29c3f2f\",\"name\":\"Customer Changed Product\",\"descri"
+    },
+    {
+      "name": "Public /tenant resolves slug",
+      "method": "GET",
+      "path": "/api/v1/public/tenant?slug=endpoint-audit-d2028673-a",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Public /blocks resolves slug",
+      "method": "GET",
+      "path": "/api/v1/public/blocks?slug=endpoint-audit-d2028673-a",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Public /products resolves slug",
+      "method": "GET",
+      "path": "/api/v1/public/products?slug=endpoint-audit-d2028673-a",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Public tenant resolves header",
+      "method": "GET",
+      "path": "/api/v1/public/tenant",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Public missing store rejected",
+      "method": "GET",
+      "path": "/api/v1/public/tenant",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": true
+    },
+    {
+      "name": "Invisible blocks excluded",
+      "method": "GET",
+      "path": "/api/v1/public/blocks?slug=endpoint-audit-d2028673-a",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Hide product",
+      "method": "PUT",
+      "path": "/api/v1/products/d801ce6e-f57f-4d48-876d-a274149bc4a5",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Unavailable products excluded",
+      "method": "GET",
+      "path": "/api/v1/public/products?slug=endpoint-audit-d2028673-a",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Restore product",
+      "method": "PUT",
+      "path": "/api/v1/products/d801ce6e-f57f-4d48-876d-a274149bc4a5",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Public tenant header accepted by CORS",
+      "method": "OPTIONS",
+      "path": "/api/v1/public/products",
+      "status": 204,
+      "expected": [
+        204
+      ],
+      "pass": false,
+      "error": ""
+    },
+    {
+      "name": "Public checkout creates order",
+      "method": "POST",
+      "path": "/api/v1/public/orders?slug=endpoint-audit-d2028673-a",
+      "status": 404,
+      "expected": [
+        201
+      ],
+      "pass": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/v1/public/orders</pre>\n</body>\n</html>\n"
+    },
+    {
+      "name": "Owner order list",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Owner order detail with items",
+      "method": "GET",
+      "path": "/api/v1/orders/9d7a24b0-b550-41a2-a619-1d9ca0f95cb1",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Order cross-tenant read denied",
+      "method": "GET",
+      "path": "/api/v1/orders/9d7a24b0-b550-41a2-a619-1d9ca0f95cb1",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": true
+    },
+    {
+      "name": "Order cross-tenant edit denied",
+      "method": "PUT",
+      "path": "/api/v1/orders/9d7a24b0-b550-41a2-a619-1d9ca0f95cb1/status",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Invalid order transition rejected",
+      "method": "PUT",
+      "path": "/api/v1/orders/9d7a24b0-b550-41a2-a619-1d9ca0f95cb1/status",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Customer cannot read store order list",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "expected": [
+        403
+      ],
+      "pass": false,
+      "error": "{\"success\":true,\"data\":[{\"id\":\"9d7a24b0-b550-41a2-a619-1d9ca0f95cb1\",\"tenant_id\":\"25a72aa2-455d-4080-9046-d640a29c3f2f\",\"order_number\":\"AUDIT-d2028673\",\"custome"
+    },
+    {
+      "name": "Order transition confirmed",
+      "method": "PUT",
+      "path": "/api/v1/orders/9d7a24b0-b550-41a2-a619-1d9ca0f95cb1/status",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Order transition preparing",
+      "method": "PUT",
+      "path": "/api/v1/orders/9d7a24b0-b550-41a2-a619-1d9ca0f95cb1/status",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Order transition out_for_delivery",
+      "method": "PUT",
+      "path": "/api/v1/orders/9d7a24b0-b550-41a2-a619-1d9ca0f95cb1/status",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Order transition delivered",
+      "method": "PUT",
+      "path": "/api/v1/orders/9d7a24b0-b550-41a2-a619-1d9ca0f95cb1/status",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Delivered COD order is paid",
+      "method": "PUT",
+      "path": "/api/v1/orders/9d7a24b0-b550-41a2-a619-1d9ca0f95cb1/status",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Final order immutable",
+      "method": "PUT",
+      "path": "/api/v1/orders/9d7a24b0-b550-41a2-a619-1d9ca0f95cb1/status",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Upload missing fields rejected",
+      "method": "POST",
+      "path": "/api/v1/uploads/presign",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Upload invalid filename type rejected",
+      "method": "POST",
+      "path": "/api/v1/uploads/presign",
+      "status": 500,
+      "expected": [
+        400
+      ],
+      "pass": false,
+      "error": "filename.split is not a function"
+    },
+    {
+      "name": "Create signed upload",
+      "method": "POST",
+      "path": "/api/v1/uploads/presign",
+      "status": 500,
+      "expected": [
+        200
+      ],
+      "pass": false,
+      "error": "Failed to create signed URL: fetch failed"
+    },
+    {
+      "name": "Google OAuth initiation redirects",
+      "method": "GET",
+      "path": "/api/v1/auth/google",
+      "status": 302,
+      "expected": [
+        302
+      ],
+      "pass": true
+    },
+    {
+      "name": "Google callback rejects missing state",
+      "method": "GET",
+      "path": "/api/v1/auth/google/callback",
+      "status": 302,
+      "expected": [
+        302
+      ],
+      "pass": true
+    },
+    {
+      "name": "Wallet balance",
+      "method": "GET",
+      "path": "/api/v1/stripe/wallet",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Customer denied Stripe wallet access",
+      "method": "GET",
+      "path": "/api/v1/stripe/wallet",
+      "status": 403,
+      "expected": [
+        403
+      ],
+      "pass": true
+    },
+    {
+      "name": "Reject missing recharge key",
+      "method": "POST",
+      "path": "/api/v1/stripe/wallet/recharge",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Sandbox recharge creation",
+      "method": "POST",
+      "path": "/api/v1/stripe/wallet/recharge",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Actual webhook credits two dollars",
+      "method": "GET",
+      "path": "/api/v1/stripe/wallet",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Replay recharge returns same intent",
+      "method": "POST",
+      "path": "/api/v1/stripe/wallet/recharge",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Different amount same recharge key rejected",
+      "method": "POST",
+      "path": "/api/v1/stripe/wallet/recharge",
+      "status": 409,
+      "expected": [
+        409
+      ],
+      "pass": true
+    },
+    {
+      "name": "Stripe payment history",
+      "method": "GET",
+      "path": "/api/v1/stripe/payments",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "KYC missing consent field rejected",
+      "method": "PUT",
+      "path": "/api/v1/stripe/onboarding",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "US sandbox KYC submission",
+      "method": "PUT",
+      "path": "/api/v1/stripe/onboarding",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Link sandbox bank",
+      "method": "POST",
+      "path": "/api/v1/stripe/bank-accounts",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "List sandbox banks",
+      "method": "GET",
+      "path": "/api/v1/stripe/bank-accounts",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "KYC is enabled after supplied test identity and bank",
+      "method": "GET",
+      "path": "/api/v1/stripe/onboarding",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": false,
+      "detail": {
+        "requirements": []
+      },
+      "error": "{\"success\":true,\"data\":{\"country\":\"US\",\"chargesEnabled\":false,\"payoutsEnabled\":false,\"detailsSubmitted\":true,\"requirements\":{\"alternatives\":[],\"current_deadline"
+    },
+    {
+      "name": "Foreign bank UUID withdrawal denied",
+      "method": "POST",
+      "path": "/api/v1/stripe/withdrawals",
+      "status": 400,
+      "expected": [
+        400,
+        404
+      ],
+      "pass": true
+    },
+    {
+      "name": "Delete owned block",
+      "method": "DELETE",
+      "path": "/api/v1/blocks/1f562497-79eb-4d38-8160-2f422667b58b",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Delete owned product",
+      "method": "DELETE",
+      "path": "/api/v1/products/d801ce6e-f57f-4d48-876d-a274149bc4a5",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Logout revokes refresh cookie",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Refresh after logout rejected",
+      "method": "POST",
+      "path": "/api/v1/auth/refresh-token",
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "pass": true
+    },
+    {
+      "name": "Refresh without cookie rejected",
+      "method": "POST",
+      "path": "/api/v1/auth/refresh-token",
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "pass": true
+    },
+    {
+      "name": "Template persists onboarding flag",
+      "method": "POST",
+      "path": "/api/v1/tenants/me/apply-template",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": false,
+      "detail": {
+        "storedFlag": false
+      },
+      "error": ""
+    },
+    {
+      "name": "Get owned store",
+      "method": "GET",
+      "path": "/api/v1/tenants/me",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Update owned branding",
+      "method": "PUT",
+      "path": "/api/v1/tenants/me",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Reject invalid branding",
+      "method": "PUT",
+      "path": "/api/v1/tenants/me",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Set custom domain",
+      "method": "POST",
+      "path": "/api/v1/tenants/me/domain",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Duplicate domain rejected across tenants",
+      "method": "POST",
+      "path": "/api/v1/tenants/me/domain",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Reject invalid domain",
+      "method": "POST",
+      "path": "/api/v1/tenants/me/domain",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Public custom domain lookup",
+      "method": "GET",
+      "path": "/api/v1/public/tenant",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Remove custom domain",
+      "method": "DELETE",
+      "path": "/api/v1/tenants/me/domain",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Customer cannot edit store settings",
+      "method": "PUT",
+      "path": "/api/v1/tenants/me",
+      "status": 200,
+      "expected": [
+        403
+      ],
+      "pass": false,
+      "error": "JSON response failed expected condition"
+    },
+    {
+      "name": "Login rejects non-string email safely",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 500,
+      "expected": [
+        400
+      ],
+      "pass": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>TypeError: ((intermediate value) || &quot;&quot;).toLowe"
+    },
+    {
+      "name": "Malformed JSON gets JSON error",
+      "method": "POST",
+      "path": "/api/v1/products",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": false,
+      "error": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>SyntaxError: Expected property name or &#39;}&#39; in JS"
+    },
+    {
+      "name": "Used refresh token is rejected",
+      "method": "POST",
+      "path": "/api/v1/auth/refresh-token",
+      "status": 200,
+      "expected": [
+        401
+      ],
+      "pass": false,
+      "detail": {
+        "secondRotationReusedToken": true
+      },
+      "error": "JSON response failed expected condition"
+    },
+    {
+      "name": "Logout test B",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Upload delete requires path",
+      "method": "POST",
+      "path": "/api/v1/uploads/delete",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Upload delete rejects foreign tenant prefix",
+      "method": "POST",
+      "path": "/api/v1/uploads/delete",
+      "status": 403,
+      "expected": [
+        403
+      ],
+      "pass": true
+    },
+    {
+      "name": "Upload delete invalid path type rejected",
+      "method": "POST",
+      "path": "/api/v1/uploads/delete",
+      "status": 500,
+      "expected": [
+        400
+      ],
+      "pass": false,
+      "error": "path.startsWith is not a function"
+    },
+    {
+      "name": "KYC readiness after delayed verification",
+      "method": "GET",
+      "path": "/api/v1/stripe/onboarding",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Unknown withdrawal retry rejected",
+      "method": "POST",
+      "path": "/api/v1/stripe/withdrawals/b9f87910-debd-418c-95db-1ff71bfd848c/retry",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "pass": true
+    },
+    {
+      "name": "Unsigned webhook rejected",
+      "method": "POST",
+      "path": "/api/v1/stripe/webhook",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Person token required",
+      "method": "POST",
+      "path": "/api/v1/stripe/onboarding/persons",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Invalid bank id rejected",
+      "method": "DELETE",
+      "path": "/api/v1/stripe/bank-accounts/not-a-uuid",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Foreign bank UUID withdrawal denied",
+      "method": "POST",
+      "path": "/api/v1/stripe/withdrawals",
+      "status": 400,
+      "expected": [
+        400,
+        404
+      ],
+      "pass": true
+    },
+    {
+      "name": "Create one dollar sandbox withdrawal",
+      "method": "POST",
+      "path": "/api/v1/stripe/withdrawals",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Real payout webhook completes withdrawal",
+      "method": "GET",
+      "path": "/api/v1/stripe/withdrawals",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Withdrawal debits wallet once",
+      "method": "GET",
+      "path": "/api/v1/stripe/wallet",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Completed withdrawal replay gives clear JSON",
+      "method": "POST",
+      "path": "/api/v1/stripe/withdrawals",
+      "status": 409,
+      "expected": [
+        409
+      ],
+      "pass": true
+    },
+    {
+      "name": "Overdraw is rejected",
+      "method": "POST",
+      "path": "/api/v1/stripe/withdrawals",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": true
+    },
+    {
+      "name": "Completed retry does not create withdrawal",
+      "method": "POST",
+      "path": "/api/v1/stripe/withdrawals/cfbd3100-7393-4628-82e8-c10b53c5a462/retry",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Browser Stripe requests allow Idempotency-Key",
+      "method": "OPTIONS",
+      "path": "/api/v1/stripe/wallet/recharge",
+      "status": 204,
+      "expected": [
+        204
+      ],
+      "pass": false,
+      "detail": {
+        "allowedHeaders": "Content-Type,Authorization"
+      },
+      "error": "Expected condition not met"
+    },
+    {
+      "name": "Stripe confirms fresh audit payout paid",
+      "method": "GET",
+      "path": "[Stripe connected-account payout]",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": {
+        "payoutStatus": "paid",
+        "netCents": 95
+      }
+    },
+    {
+      "name": "Remove owned test bank with completed withdrawal",
+      "method": "DELETE",
+      "path": "/api/v1/stripe/bank-accounts/ec1526c6-1cd3-4fdd-b49d-0464192af9f2",
+      "status": 400,
+      "expected": [
+        200
+      ],
+      "pass": false,
+      "error": "Stripe rejected the request. Check the submitted details and Stripe account configuration."
+    },
+    {
+      "name": "Real refund webhook after successful withdrawal",
+      "method": "GET",
+      "path": "/api/v1/stripe/wallet",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true,
+      "detail": {
+        "balanceCents": 50
+      }
+    },
+    {
+      "name": "Fresh audit bank and wallet remain isolated",
+      "method": "GET",
+      "path": "/api/v1/stripe/wallet",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Password login rejects OAuth-only user safely",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "pass": false,
+      "error": "Illegal arguments: string, object"
+    },
+    {
+      "name": "Apply-template missing JSON has clear validation error",
+      "method": "POST",
+      "path": "/api/v1/tenants/me/apply-template",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "pass": false,
+      "detail": {
+        "receivedError": "Cannot destructure property 'template_slug' of 'req.body' as it is undefined."
+      },
+      "error": "Cannot destructure property 'template_slug' of 'req.body' as it is undefined."
+    },
+    {
+      "name": "Existing representative update with real sandbox person token",
+      "method": "POST",
+      "path": "/api/v1/stripe/onboarding/persons",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Link replacement sandbox bank for deletion test",
+      "method": "POST",
+      "path": "/api/v1/stripe/bank-accounts",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    },
+    {
+      "name": "Delete non-default test bank",
+      "method": "DELETE",
+      "path": "/api/v1/stripe/bank-accounts/ec1526c6-1cd3-4fdd-b49d-0464192af9f2",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "pass": true
+    }
+  ],
+  "notes": [
+    {
+      "phase": "templates and tenant settings",
+      "error": "Cannot read properties of undefined (reading 'slice')"
+    },
+    {
+      "phase": "uploads",
+      "limitation": "Could not generate upload URL; upload/delete roundtrip blocked"
+    },
+    {
+      "phase": "Google OAuth",
+      "limitation": "Interactive Google consent, valid-code exchange and real account linking not tested without user browser consent"
+    },
+    {
+      "phase": "Stripe",
+      "limitation": "Withdrawal success test blocked by account verification; no existing account used"
+    },
+    {
+      "phase": "Supabase connectivity",
+      "code": "ENOTFOUND"
+    },
+    {
+      "phase": "price precision",
+      "observed": "1.999 accepted and stored as 2.00"
+    },
+    {
+      "phase": "bank deletion",
+      "message": "Stripe rejected the request. Check the submitted details and Stripe account configuration."
+    },
+    {
+      "phase": "bank deletion provider explanation",
+      "type": "StripeInvalidRequestError",
+      "message": "You cannot delete the default external account for your default currency. Please make another external account the default using the `default_for_currency` param, and then delete this one."
+    },
+    {
+      "phase": "bank deletion roundtrip",
+      "type": "StripeInvalidRequestError",
+      "code": "account_number_invalid",
+      "error": "You must use a test bank account number. Try 000123456789 or see more options at https://stripe.com/docs/connect/testing#account-numbers."
+    }
+  ]
+}

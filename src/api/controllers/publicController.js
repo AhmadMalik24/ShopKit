@@ -1,3 +1,4 @@
+import { parsePagination, pageEnvelope } from '../../utils/pagination.js';
 // src/api/controllers/publicController.js
 import * as publicService from '../services/publicService.js';
 
@@ -21,9 +22,10 @@ export async function getBlocks(req, res) {
 
 export async function getProducts(req, res) {
     try {
-        const products = await publicService.getPublicProducts(req.tenant.id);
-        return res.json({ success: true, data: products, error: null });
+    const page = parsePagination(req.query);
+        const products = await publicService.getPublicProducts(req.tenant.id, page);
+        return res.json(pageEnvelope(products, page));
     } catch (error) {
-        return res.status(500).json({ success: false, data: null, error: error.message });
+        return res.status(error.status || 500).json({ success: false, data: null, error: error.message, code: error.code });
     }
 }

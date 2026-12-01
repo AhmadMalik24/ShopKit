@@ -7,6 +7,7 @@ export const createProductSchema = Joi.object({
   price: Joi.number().min(0).required(),
   image_urls: Joi.array().items(Joi.string()).optional(),
   category: Joi.string().max(100).optional(),
+  stock: Joi.number().integer().min(0).max(2147483647).allow(null).optional(),
   is_available: Joi.boolean().optional(),
   display_order: Joi.number().integer().min(0).optional(),
 });
@@ -17,6 +18,7 @@ export const updateProductSchema = Joi.object({
   price: Joi.number().min(0).optional(),
   image_urls: Joi.array().items(Joi.string()).optional(),
   category: Joi.string().max(100).optional(),
+  stock: Joi.number().integer().min(0).max(2147483647).allow(null).optional(),
   is_available: Joi.boolean().optional(),
   display_order: Joi.number().integer().min(0).optional(),
 });

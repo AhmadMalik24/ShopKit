@@ -90,7 +90,7 @@ export async function findOrCreateGoogleUser(googleUser) {
   const tenant = await Tenant.create({
     name: `${googleUser.name}'s Store`,
     slug,
-    subscription_status: 'trial',
+    subscription_status: 'trialing',
     subscription_plan: 'starter',
   });
 

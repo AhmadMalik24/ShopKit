@@ -1,3 +1,4 @@
+import dashboardRoutes from './dashboardRoutes.js';
 // src/api/routes/v1/index.js
 import express from 'express';
 import authRoutes from './authRoutes.js';
@@ -10,7 +11,13 @@ import orderRoutes from './orderRoutes.js';
 import uploadRoutes from './uploadRoutes.js';
 import oauthRoutes from './oauthRoutes.js';
 
+import stripeRoutes from './stripeRoutes.js';
+
+import billingRoutes from './billingRoutes.js';
 const router = express.Router();
+router.use('/dashboard', dashboardRoutes);
+router.use('/billing', billingRoutes);
+router.use('/stripe', stripeRoutes);
 
 router.use('/auth', authRoutes);
 router.use('/auth', oauthRoutes);

@@ -1,3 +1,4 @@
+import { subscriptionView } from '../../utils/subscriptionAccess.js';
 // src/api/controllers/authController.js
 import { registerService, loginService } from '../services/authService.js';
 import { tokenService, refreshTokenService, revokeRefreshToken } from '../services/tokenService.js';
@@ -29,6 +30,9 @@ async function register(req, res) {
         },
         tenant: tenant
           ? {
+            ...(
+              result.user.role === 'store_owner' ? { subscription_plan: tenant.subscription_plan, subscription_status: subscriptionView(tenant).status, subscription: subscriptionView(tenant) } : {}
+            ),
             id: tenant.id,
             name: tenant.name,
             slug: tenant.slug,
@@ -73,6 +77,9 @@ async function login(req, res) {
         },
         tenant: tenant
           ? {
+            ...(
+              result.role === 'store_owner' ? { subscription_plan: tenant.subscription_plan, subscription_status: subscriptionView(tenant).status, subscription: subscriptionView(tenant) } : {}
+            ),
             id: tenant.id,
             name: tenant.name,
             slug: tenant.slug,
@@ -112,10 +119,12 @@ async function refreshToken(req, res) {
       error: null,
     });
   } catch (error) {
-    return res.status(401).json({
+    const invalid = error.status === 401;
+    return res.status(invalid ? 401 : 503).json({
       success: false,
       data: null,
-      error: error.message,
+      error: invalid ? error.message : 'Token refresh is temporarily unavailable. Please retry.',
+      code: invalid ? 'invalid_refresh_token' : 'refresh_unavailable',
     });
   }
 }
@@ -170,6 +179,9 @@ async function me(req, res) {
         },
         tenant: tenant
           ? {
+            ...(
+              user.role === 'store_owner' ? { subscription_plan: tenant.subscription_plan, subscription_status: subscriptionView(tenant).status, subscription: subscriptionView(tenant) } : {}
+            ),
             id: tenant.id,
             name: tenant.name,
             slug: tenant.slug,
