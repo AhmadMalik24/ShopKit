@@ -1,3 +1,5 @@
+import databaseConfig from '../options.cjs';
+const { databaseOptions } = databaseConfig;
 // src/database/connection/index.js
 import pkg from 'sequelize';
 const { Sequelize } = pkg;
@@ -5,19 +7,8 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const isProduction = process.env.NODE_ENV === 'production';
-
 const sequelize = new Sequelize(process.env.DATABASE_URL, {
-  dialect: 'postgres',
-  logging: isProduction ? false : console.log,
-  dialectOptions: isProduction
-    ? {
-        ssl: {
-          require: true,
-          rejectUnauthorized: false,
-        },
-      }
-    : {},
+  ...databaseOptions(),
   pool: {
     max: 5,
     min: 0,
@@ -31,8 +22,8 @@ const connectDB = async () => {
     await sequelize.authenticate();
     console.log('✅ Connected to the database via Sequelize');
   } catch (error) {
-    console.error('❌ Error connecting to the database:', error);
-    process.exit(1);
+    console.error('Database connection failed', { type: error.name });
+    throw error;
   }
 };
 

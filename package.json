@@ -40,7 +40,6 @@
     "joi": "^18.2.9",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.4.0",
-    "nodemon": "^3.1.14",
     "pg": "^8.11.3",
     "sequelize": "^6.37.8",
     "stripe": "^22.6.2",
@@ -52,6 +51,10 @@
   "type": "module",
   "devDependencies": {
     "@apidevtools/swagger-parser": "^13.1.0",
-    "sequelize-cli": "^6.6.5"
+    "sequelize-cli": "^6.6.5",
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

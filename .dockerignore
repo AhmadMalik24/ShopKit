@@ -1,19 +1,23 @@
 node_modules
-npm - debug.log
-    .env
-    .env.*
 .git
-        .gitignore
-        .vscode
-        .idea
+.agents
+.codex
+.aws
+.env
+.env.*
+**/*.pem
+**/*.key
+**/*.p12
+npm-debug.log*
+*.log
 logs
-    *.log
 coverage
-dist
-    .DS_Store
-README.md
+tests
 docs
-    .github
-docker - compose.yml
-Dockerfile
-    .dockerignore
+deploy
+dist
+.DS_Store
+.vscode
+.idea
+README.md
+docker-compose*.yml

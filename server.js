@@ -1,3 +1,5 @@
+import { createServer } from 'node:http';
+import { listen, shutdownServer, serverPort } from './src/utils/serverLifecycle.js';
 import { draftJson, draftJsonError } from './src/api/middleware/draftBody.js';
 // server.js
 import express from 'express';
@@ -13,6 +15,7 @@ import stripeWebhook from './src/integrations/stripe/webhook.js';
 import setupSwagger from './src/config/swagger.js';
 
 const app = express();
+let shuttingDown = false;
 app.set('trust proxy', 1);
 app.use(cors);
 // Signature verification requires the exact bytes, before JSON parsing.
@@ -25,6 +28,7 @@ setupSwagger(app);
 app.use('/api', routes);
 
 app.get('/health', async (req, res) => {
+  if (shuttingDown) return res.status(503).json({ status: 'draining' });
   const health = {
     status: 'ok',
     timestamp: new Date().toISOString(),
@@ -44,13 +48,32 @@ app.get('/health', async (req, res) => {
   res.status(statusCode).json(health);
 });
 
-const start = async () => {
-  await connectDB();
-
-  app.listen(3000, () => {
-    console.log('🚀 Server running on http://localhost:3000');
+let server;
+let stopping;
+async function stop(signal) {
+  if (stopping) return stopping;
+  shuttingDown = true;
+  console.log('Server draining', { signal });
+  stopping = shutdownServer(server, () => sequelize.close()).then(() => {
+    console.log('Server stopped');
+    process.exitCode = 0;
+  }).catch(error => {
+    console.error('Server shutdown failed', { type: error.name });
+    process.exit(1);
   });
-};
+  return stopping;
+}
 
-start();
-
+try {
+  const port = serverPort();
+  await connectDB();
+  server = createServer(app);
+  await listen(server, port);
+  process.on('SIGTERM', () => stop('SIGTERM'));
+  process.on('SIGINT', () => stop('SIGINT'));
+  console.log(`Server running on port ${port}`);
+} catch (error) {
+  console.error('Server startup failed', { type: error.name });
+  await sequelize.close();
+  process.exitCode = 1;
+}

@@ -1,0 +1,61 @@
+# Standalone file. Uses published images and an external database (e.g. RDS).
+# docker compose --env-file .env.production -f docker-compose.prod.yml ...
+x-app-environment: &app-environment
+  NODE_ENV: production
+  PORT: 3000
+x-app-volumes: &app-volumes
+  - ./deploy/certs:/run/certs:ro
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+services:
+  migrate:
+    image: ${MIGRATION_IMAGE:?Set MIGRATION_IMAGE to the migrations image for this release}
+    env_file: ${SHOPKIT_ENV_FILE:-.env.production}
+    environment: *app-environment
+    volumes: *app-volumes
+    init: true
+    restart: "no"
+    logging: *logging
+
+  app:
+    image: ${APP_IMAGE:?Set APP_IMAGE to the production image for this release}
+    env_file: ${SHOPKIT_ENV_FILE:-.env.production}
+    environment: *app-environment
+    volumes: *app-volumes
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 35s
+    expose:
+      - "3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging: *logging
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?Set API_DOMAIN to the public API hostname}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL for TLS certificate notices}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    logging: *logging
+volumes:
+  caddy_data:
+  caddy_config:
