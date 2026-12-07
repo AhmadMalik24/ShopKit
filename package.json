@@ -37,6 +37,7 @@
     "express": "^5.2.1",
     "express-rate-limit": "^8.7.0",
     "google-auth-library": "^11.1.0",
+    "helmet": "^8.3.0",
     "joi": "^18.2.9",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.4.0",
@@ -51,8 +52,8 @@
   "type": "module",
   "devDependencies": {
     "@apidevtools/swagger-parser": "^13.1.0",
-    "sequelize-cli": "^6.6.5",
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "sequelize-cli": "^6.6.5"
   },
   "engines": {
     "node": ">=22"

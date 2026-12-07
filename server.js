@@ -3,6 +3,7 @@ import { listen, shutdownServer, serverPort } from './src/utils/serverLifecycle.
 import { draftJson, draftJsonError } from './src/api/middleware/draftBody.js';
 // server.js
 import express from 'express';
+import security from './src/config/security.js';
 import { sequelize, connectDB } from './src/database/connection/index.js';
 import cors from './src/config/cors.js'
 import cookieParser from 'cookie-parser';
@@ -17,6 +18,7 @@ import setupSwagger from './src/config/swagger.js';
 const app = express();
 let shuttingDown = false;
 app.set('trust proxy', 1);
+app.use(security);
 app.use(cors);
 // Signature verification requires the exact bytes, before JSON parsing.
 app.post('/api/v1/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }), stripeWebhook);
