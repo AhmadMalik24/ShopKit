@@ -109,9 +109,15 @@ The production stage has runtime dependencies only and runs as the non-root `nod
 
 1. Install Docker Engine and Docker Compose v2+ and authenticate to your image registry (for ECR, use an appropriate EC2 IAM role and registry login). Supply the deployment files: `docker-compose.prod.yml`, `deploy/Caddyfile`, and the directory `deploy/certs`. The application source is not required on EC2.
 2. Point a public DNS hostname such as `api.example.com` at the instance's stable public address. Allow inbound TCP 80 and 443 in its security group; restrict SSH to your administration source. Do not expose app port 3000 or database port 5432 publicly.
-3. Provision PostgreSQL separately. For RDS, allow 5432 only from the EC2 application's security group, create the application database/user, and enable automated backups with a tested restore procedure. A local Docker volume is not a backup. This production Compose does not start a database.
-4. Copy `.env.production.example` to `.env.production`, replace all placeholders and restrict access (`chmod 600 .env.production`). Never commit the populated file. Required application values include DATABASE_URL, JWT secrets/expiry, Supabase credentials and the actual HTTPS FRONTEND_URL. Configure Stripe/Google credentials for the environments you intend to use. Use separate random JWT secrets (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` on a machine with Node installed).
-5. Download your database provider's current CA certificate bundle from its official source to `deploy/certs/database-ca.pem`. Set `DB_SSL=true` and `DB_SSL_CA_FILE=/run/certs/database-ca.pem`. Ensure the certificate file is readable by the container's non-root user. The certificate directory is mounted read-only into app/migration containers. Public CAs trusted by Node can omit DB_SSL_CA_FILE. Use the database's certificate-matching hostname, not its IP address.
+3. Provision PostgreSQL separately. For RDS, allow port 5432 only from the EC2 application's security group. Create separate PostgreSQL roles: `shopkit_app` for runtime CRUD operations and `shopkit_migrator` for schema migrations. Apply least-privilege permissions and enable automated backups with a tested restore procedure. A local Docker volume is not a backup. This production Compose does not start a database.
+4. Copy `.env.production.example`, `.env.app.example`, and `.env.migrate.example` to `.env.production`, `.env.app`, and `.env.migrate` respectively on EC2. Replace the placeholders and restrict access using `chmod 600 .env.production .env.app .env.migrate`. Never commit populated environment files.
+   - `.env.production`: Docker Compose configuration, image tags, API domain and certificate contact email.
+   - `.env.app`: Application database credentials, JWT secrets, Supabase, Stripe, Google OAuth and application settings.
+   - `.env.migrate`: Migration database credentials, TLS configuration and migration-specific settings.
+
+   Generate independent random JWT secrets and keep `BILLING_TRIAL_DAYS` consistent between application and migration configurations.
+
+5. Download your database provider's current CA certificate bundle from its official source to `deploy/certs/database-ca.pem`. Set `DB_SSL=true` and `DB_SSL_CA_FILE=/run/certs/database-ca.pem` in both `.env.app` and `.env.migrate`. Ensure the certificate file is readable by the containers' non-root user. The certificate directory is mounted read-only into both containers. Use the database's certificate-matching hostname, not its IP address.
 6. Set APP_IMAGE and MIGRATION_IMAGE to the matching published release images. Set API_DOMAIN to the API hostname without a scheme/path and ACME_EMAIL to the certificate contact address. Keep PORT at 3000 for this Compose: Caddy forwards to app:3000.
 
 Both runtime and migrations now use the same SSL configuration. `DB_SSL=false` is supported for explicitly non-TLS internal databases; NODE_ENV no longer has to be changed to disable TLS. Without DB_SSL, production defaults to verified TLS and development defaults to no TLS. Certificate verification is never disabled. Remove `sslmode`, `sslrootcert`, `sslcert`, `sslkey` and `ssl` query parameters from DATABASE_URL; configure SSL through the documented variables to avoid connection-string overrides. URL-encode special characters in database credentials.
@@ -147,7 +153,10 @@ Rollback by selecting previously published app/migration image tags and recreati
 ```bash
 node --test tests/*.test.js
 # Validate the example production config without a populated production env file:
-SHOPKIT_ENV_FILE=.env.production.example docker compose --env-file .env.production.example -f docker-compose.prod.yml config --quiet
+SHOPKIT_APP_ENV_FILE=.env.app.example \
+SHOPKIT_MIGRATION_ENV_FILE=.env.migrate.example \
+docker compose --env-file .env.production.example \
+-f docker-compose.prod.yml config --quiet
 ```
 
 Production readiness still requires real domain/registry/database credentials, AWS security groups, backups and a smoke test in your AWS environment. These changes prepare the deployment; they do not publish images or deploy to AWS automatically.

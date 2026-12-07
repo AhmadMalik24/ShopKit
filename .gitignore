@@ -8,3 +8,5 @@
 !.env.production.example
 deploy/certs/*
 !deploy/certs/.gitkeep
+!.env.app.example
+!.env.migrate.example

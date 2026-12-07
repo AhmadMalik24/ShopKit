@@ -13,7 +13,7 @@ x-logging: &logging
 services:
   migrate:
     image: ${MIGRATION_IMAGE:?Set MIGRATION_IMAGE to the migrations image for this release}
-    env_file: ${SHOPKIT_ENV_FILE:-.env.production}
+    env_file: ${SHOPKIT_MIGRATION_ENV_FILE:-.env.migrate}
     environment: *app-environment
     volumes: *app-volumes
     init: true
@@ -22,7 +22,7 @@ services:
 
   app:
     image: ${APP_IMAGE:?Set APP_IMAGE to the production image for this release}
-    env_file: ${SHOPKIT_ENV_FILE:-.env.production}
+    env_file: ${SHOPKIT_APP_ENV_FILE:-.env.app}
     environment: *app-environment
     volumes: *app-volumes
     init: true
