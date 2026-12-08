@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { clientIdentity } from './src/api/middleware/clientIdentity.js';
 import { listen, shutdownServer, serverPort } from './src/utils/serverLifecycle.js';
 import { draftJson, draftJsonError } from './src/api/middleware/draftBody.js';
 // server.js
@@ -20,6 +21,7 @@ let shuttingDown = false;
 app.set('trust proxy', 1);
 app.use(security);
 app.use(cors);
+app.use(clientIdentity);
 // Signature verification requires the exact bytes, before JSON parsing.
 app.post('/api/v1/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }), stripeWebhook);
 app.post('/api/v1/billing/webhook', express.raw({ type: 'application/json', limit: '1mb' }), billingWebhook);

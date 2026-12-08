@@ -1,16 +1,22 @@
 // src/api/middleware/rateLimiter.js
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 
-const sharedOptions = {
+function clientIpKey(req) {
+    const ip = req.verifiedClientIp ?? req.ip;
+
+    return ipKeyGenerator(ip);
+}
+
+export const sharedOptions = {
     standardHeaders: 'draft-7',
     legacyHeaders: false,
-    handler: (req, res) => {
+    keyGenerator: clientIpKey,
+    handler: (req, res) =>
         res.status(429).json({
             success: false,
             data: null,
-            error: 'Too many requests. Please try again later.',
-        });
-    },
+            error: 'Too many requests. Please try again later.'
+        })
 };
 
 export const globalLimiter = rateLimit({
@@ -31,10 +37,17 @@ export const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 5,
     skipSuccessfulRequests: true,
-    keyGenerator: (req, res) => {
-        const email = (req.body?.email || '').toLowerCase().trim();
-        if (email) return `email:${email}`;
-        return `ip:${ipKeyGenerator(req, res)}`;
+    keyGenerator: (req) => {
+        const email =
+            typeof req.body?.email === 'string'
+                ? req.body.email.toLowerCase().trim()
+                : '';
+
+        if (email) {
+            return `email:${email}`;
+        }
+
+        return `ip:${clientIpKey(req)}`;
     },
     handler: (req, res) => {
         res.status(429).json({
@@ -76,11 +89,12 @@ export const uploadLimiter = rateLimit({
     windowMs: 60 * 60 * 1000,
     max: 50,
     // IPv6-safe key generator
-    keyGenerator: (req, res) => {
+    keyGenerator: (req) => {
         if (req.user?.user_id) {
             return `user:${req.user.user_id}`;
         }
-        return `ip:${ipKeyGenerator(req, res)}`;
+
+        return `ip:${clientIpKey(req)}`;
     },
     handler: (req, res) => {
         res.status(429).json({
@@ -105,11 +119,13 @@ export const publicOrderLimiter = rateLimit({
 });
 export const publicPaymentLimiter = rateLimit({ ...sharedOptions, windowMs: 15 * 60 * 1000, max: 20 });
 
-export const billingStatusLimiter = rateLimit({ ...sharedOptions, windowMs: 60000, max: 60,
-  keyGenerator: req => `billing-status:${req.user.tenant_id}`,
-  handler: (req, res) => res.status(429).json({ success: false, data: null, code: 'billing_status_rate_limited', error: 'Slow down billing status polling and observe Retry-After.' }),
+export const billingStatusLimiter = rateLimit({
+    ...sharedOptions, windowMs: 60000, max: 60,
+    keyGenerator: req => `billing-status:${req.user.tenant_id}`,
+    handler: (req, res) => res.status(429).json({ success: false, data: null, code: 'billing_status_rate_limited', error: 'Slow down billing status polling and observe Retry-After.' }),
 });
-export const draftSaveLimiter = rateLimit({ ...sharedOptions, windowMs: 60000, max: 30,
-  keyGenerator: req => `draft-save:${req.user.tenant_id}`,
-  handler: (req, res) => res.status(429).json({ success: false, data: null, code: 'draft_save_rate_limited', error: 'Too many draft saves. Observe Retry-After.' }),
+export const draftSaveLimiter = rateLimit({
+    ...sharedOptions, windowMs: 60000, max: 30,
+    keyGenerator: req => `draft-save:${req.user.tenant_id}`,
+    handler: (req, res) => res.status(429).json({ success: false, data: null, code: 'draft_save_rate_limited', error: 'Too many draft saves. Observe Retry-After.' }),
 });
