@@ -1,3 +1,4 @@
+
 import jwt from 'jsonwebtoken';
 import { randomUUID } from 'node:crypto';
 import { jwtConfig, expireIn } from '../config/auth.js';
@@ -6,7 +7,10 @@ const generateAccessToken = (payload) => {
   return jwt.sign(
     { ...payload, type: 'access' },
     jwtConfig.accessToken,
-    { expiresIn: expireIn.accessToken }
+    {
+      algorithm: 'HS256',
+      expiresIn: expireIn.accessToken
+    }
   );
 };
 
@@ -14,7 +18,10 @@ const generateRefreshToken = (payload) => {
   return jwt.sign(
     { ...payload, type: 'refresh', jti: randomUUID() },
     jwtConfig.refreshToken,
-    { expiresIn: expireIn.refreshToken }
+    {
+      algorithm: 'HS256',
+      expiresIn: expireIn.refreshToken
+    }
   );
 };
 
@@ -22,13 +29,18 @@ const generateResetPasswordToken = (payload) => {
   return jwt.sign(
     { ...payload, type: 'reset_password' },
     jwtConfig.resetPasswordToken,
-    { expiresIn: expireIn.resetPasswordToken }
+    {
+      algorithm: 'HS256',
+      expiresIn: expireIn.resetPasswordToken
+    }
   );
 };
 
 const verifyToken = (token, secret) => {
   try {
-    return jwt.verify(token, secret);
+    return jwt.verify(token, secret, {
+      algorithms: ['HS256']
+    });
   } catch (error) {
     throw new Error('Invalid or expired token');
   }
